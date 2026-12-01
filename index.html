@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ერთი კითხვა ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 50px 30px;
+            border-radius: 25px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff4b75;
+            margin-bottom: 35px;
+            font-size: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            align-items: center;
+        }
+
+        button {
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #yes {
+            background: #ff4b75;
+            color: white;
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+        }
+
+        #no {
+            background: #555;
+            color: white;
+        }
+
+        #playground {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        #no {
+            position: fixed;
+            pointer-events: auto;
+            z-index: 10;
+        }
+
+        #message {
+            color: #ff4b75;
+            font-size: 25px;
+            margin-top: 25px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>გიყვარვარ? ❤️</h1>
+
+        <div class="buttons">
+            <button id="yes">კი ❤️</button>
+            <button id="no">არა 💔</button>
+        </div>
+
+        <div id="message"></div>
+    </div>
+
+    <div id="playground"></div>
+
+    <script>
+        const noButton = document.getElementById("no");
+        const yesButton = document.getElementById("yes");
+        const message = document.getElementById("message");
+
+        function moveButton() {
+            const maxX = window.innerWidth - noButton.offsetWidth - 10;
+            const maxY = window.innerHeight - noButton.offsetHeight - 10;
+
+            const randomX = Math.random() * Math.max(0, maxX) + 5;
+            const randomY = Math.random() * Math.max(0, maxY) + 5;
+
+            noButton.style.left = randomX + "px";
+            noButton.style.top = randomY + "px";
+        }
+
+        // როდესაც კურსორი მიუახლოვდება
+        noButton.addEventListener("pointerenter", (event) => {
+            if (event.pointerType === "mouse") {
+                moveButton();
+            }
+        });
+
+        // ტელეფონზე შეხებისას
+        noButton.addEventListener("pointerdown", (event) => {
+            if (event.pointerType !== "mouse") {
+                event.preventDefault();
+                moveButton();
+            }
+        });
+
+        // თუ მაინც დააჭირა "კი"-ს
+        yesButton.addEventListener("click", () => {
+            message.innerHTML = "მეც ძალიან მიყვარხარ! ❤️🥰";
+            noButton.style.display = "none";
+            yesButton.style.display = "none";
+        });
+
+        // საწყისი პოზიცია
+        window.addEventListener("load", () => {
+            const rect = noButton.getBoundingClientRect();
+            noButton.style.left = rect.left + "px";
+            noButton.style.top = rect.top + "px";
+        });
+    </script>
+
+</body>
+</html>
