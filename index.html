@@ -15,7 +15,7 @@
 
         body {
             background: linear-gradient(135deg, #ff758c, #ff7eb3);
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -25,7 +25,7 @@
 
         .container {
             background: white;
-            padding: 50px 30px;
+            padding: 50px 25px;
             border-radius: 25px;
             text-align: center;
             width: 90%;
@@ -44,15 +44,17 @@
             justify-content: center;
             gap: 20px;
             align-items: center;
+            min-height: 60px;
         }
 
         button {
             border: none;
-            padding: 15px 30px;
+            padding: 15px 25px;
             font-size: 18px;
             border-radius: 12px;
             cursor: pointer;
-            transition: 0.2s;
+            transition: 0.15s;
+            white-space: nowrap;
         }
 
         #yes {
@@ -67,18 +69,9 @@
         #no {
             background: #555;
             color: white;
-        }
-
-        #playground {
             position: fixed;
-            inset: 0;
-            pointer-events: none;
-        }
-
-        #no {
-            position: fixed;
-            pointer-events: auto;
-            z-index: 10;
+            z-index: 100;
+            touch-action: none;
         }
 
         #message {
@@ -87,12 +80,14 @@
             margin-top: 25px;
             font-weight: bold;
         }
+
     </style>
 </head>
 
 <body>
 
     <div class="container">
+
         <h1>გიყვარვარ? ❤️</h1>
 
         <div class="buttons">
@@ -101,16 +96,18 @@
         </div>
 
         <div id="message"></div>
+
     </div>
 
-    <div id="playground"></div>
-
     <script>
+
         const noButton = document.getElementById("no");
         const yesButton = document.getElementById("yes");
         const message = document.getElementById("message");
 
+        // ღილაკის შემთხვევით ადგილას გადატანა
         function moveButton() {
+
             const maxX = window.innerWidth - noButton.offsetWidth - 10;
             const maxY = window.innerHeight - noButton.offsetHeight - 10;
 
@@ -119,36 +116,58 @@
 
             noButton.style.left = randomX + "px";
             noButton.style.top = randomY + "px";
+
         }
 
-        // როდესაც კურსორი მიუახლოვდება
+        // კომპიუტერზე კურსორის მიახლოება
         noButton.addEventListener("pointerenter", (event) => {
+
             if (event.pointerType === "mouse") {
                 moveButton();
             }
+
         });
 
-        // ტელეფონზე შეხებისას
+        // ტელეფონზე თითის დაჭერა
         noButton.addEventListener("pointerdown", (event) => {
-            if (event.pointerType !== "mouse") {
+
+            if (event.pointerType === "touch") {
+
                 event.preventDefault();
+
                 moveButton();
+
             }
+
         });
 
-        // თუ მაინც დააჭირა "კი"-ს
+        // კი ღილაკზე დაჭერა
         yesButton.addEventListener("click", () => {
+
             message.innerHTML = "მეც ძალიან მიყვარხარ! ❤️🥰";
+
             noButton.style.display = "none";
             yesButton.style.display = "none";
+
         });
 
-        // საწყისი პოზიცია
+        // საწყისი პოზიციის განსაზღვრა
         window.addEventListener("load", () => {
+
             const rect = noButton.getBoundingClientRect();
+
             noButton.style.left = rect.left + "px";
             noButton.style.top = rect.top + "px";
+
         });
+
+        // ეკრანის ზომის შეცვლისას
+        window.addEventListener("resize", () => {
+
+            moveButton();
+
+        });
+
     </script>
 
 </body>
